@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pão &amp; Companhia | Padaria, Confeitaria &amp; Empório no Vieiralves, Manaus - AM</title>
+  <meta name="description" content="Pão & Companhia — Padaria Recife LTDA (Filial Vieiralves, CNPJ 09.488.986/0004-08). Panificação, confeitaria fina, café e empório na Rua Pará, 136 - QD 64, CD Vieiralves, Nossa Senhora das Graças, Manaus - AM." />
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            linen: '#FAF7F2',
+            parchment: '#F3EDE1',
+            borderwarm: '#E5DEC9',
+            forest: {
+              DEFAULT: '#14281D',
+              mid: '#1E3A2F',
+              light: '#2A4F40',
+            },
+            terracotta: {
+              DEFAULT: '#C86D3B',
+              hover: '#B25C2E',
+              soft: '#F7EAE1',
+            },
+            brass: {
+              DEFAULT: '#D4A359',
+              light: '#E3BC7E',
+              soft: '#F9F2E4',
+            },
+            ink: {
+              DEFAULT: '#1B241E',
+              soft: '#4B574E',
+              muted: '#6F7A72',
+            }
+          },
+          fontFamily: {
+            display: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            bistro: '0 16px 38px -16px rgba(20, 40, 29, 0.18)',
+            terracottaglow: '0 10px 26px -8px rgba(200, 109, 59, 0.42)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF7F2;
+      color: #1B241E;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    .hero-bistro-bg {
+      background-color: #FAF7F2;
+      background-image:
+        radial-gradient(circle at 86% 14%, rgba(212, 163, 89, 0.15) 0%, transparent 44%),
+        radial-gradient(circle at 12% 88%, rgba(20, 40, 29, 0.06) 0%, transparent 48%),
+        radial-gradient(rgba(212, 163, 89, 0.14) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 28px 28px;
+    }
+
+    .card-bistro {
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card-bistro:hover {
+      transform: translateY(-4px);
+      border-color: rgba(200, 109, 59, 0.55);
+      box-shadow: 0 20px 36px -16px rgba(20, 40, 29, 0.16);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-terracotta selection:text-white">
+
+  <!-- ==================== 1. CABEÇALHO FIXO ==================== -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-linen/85 backdrop-blur-md border-b border-borderwarm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Logotipo / Monograma Exclusivo SVG "P&C" com Ramo de Trigo -->
+      <a href="#inicio" class="flex items-center gap-3 group focus:outline-none">
+        <div class="w-11 h-11 rounded-2xl bg-forest flex items-center justify-center shadow-sm border border-brass/30 group-hover:bg-forest-mid transition-colors duration-300">
+          <svg class="w-8 h-8" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+            <!-- Arco minimalista de bistrô -->
+            <circle cx="22" cy="22" r="17.5" stroke="#D4A359" stroke-width="1.3" stroke-opacity="0.7" />
+            <!-- Ramo de trigo estilizado no topo -->
+            <path d="M16 11.5C18.5 9.8 25.5 9.8 28 11.5" stroke="#D4A359" stroke-width="1.3" stroke-linecap="round" />
+            <path d="M22 7.5V12M19.2 9.2L22 11.2L24.8 9.2" stroke="#E3BC7E" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+            <!-- Monograma P&C -->
+            <text x="22" y="26.5" text-anchor="middle" fill="#FAF7F2" font-family="Playfair Display, Georgia, serif" font-weight="700" font-size="11.5" letter-spacing="0.4">P&amp;C</text>
+            <!-- Detalhe inferior terracota -->
+            <path d="M17.5 31.5H26.5" stroke="#C86D3B" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div>
+          <span class="block font-display text-lg sm:text-xl font-bold tracking-tight text-forest leading-none">
+            Pão &amp; Companhia
+          </span>
+          <span class="block text-[10px] tracking-[0.22em] text-terracotta uppercase mt-1 font-semibold">
+            Vieiralves • Manaus
+          </span>
+        </div>
+      </a>
+
+      <!-- Navegação Desktop -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-ink-soft">
+        <a href="#inicio" class="hover:text-terracotta transition-colors">Início</a>
+        <a href="#sobre" class="hover:text-terracotta transition-colors">Sobre</a>
+        <a href="#cardapio" class="hover:text-terracotta transition-colors">Cardápio</a>
+        <a href="#encomendas" class="hover:text-terracotta transition-colors">Encomendas</a>
+        <a href="#localizacao" class="hover:text-terracotta transition-colors">Localização</a>
+      </nav>
+
+      <!-- CTA + Menu Mobile -->
+      <div class="flex items-center gap-3">
+        <button onclick="openOrderModal('Pães Artesanais & Tradicionais')" class="bg-terracotta hover:bg-terracotta-hover text-white font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-xl transition shadow-terracottaglow cursor-pointer">
+          Fazer Encomenda
+        </button>
+        <button id="mobileMenuBtn" aria-label="Abrir menu" class="lg:hidden p-2.5 rounded-xl border border-borderwarm bg-white text-forest hover:border-terracotta transition">
+          <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile Dropdown -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-white border-b border-borderwarm px-6 py-5 space-y-2 text-sm shadow-bistro">
+      <a href="#inicio" class="mobile-nav-link block py-2.5 px-3 rounded-xl font-medium text-forest hover:bg-parchment hover:text-terracotta transition">Início</a>
+      <a href="#sobre" class="mobile-nav-link block py-2.5 px-3 rounded-xl font-medium text-forest hover:bg-parchment hover:text-terracotta transition">Sobre</a>
+      <a href="#cardapio" class="mobile-nav-link block py-2.5 px-3 rounded-xl font-medium text-forest hover:bg-parchment hover:text-terracotta transition">Cardápio</a>
+      <a href="#encomendas" class="mobile-nav-link block py-2.5 px-3 rounded-xl font-medium text-forest hover:bg-parchment hover:text-terracotta transition">Encomendas</a>
+      <a href="#localizacao" class="mobile-nav-link block py-2.5 px-3 rounded-xl font-medium text-forest hover:bg-parchment hover:text-terracotta transition">Localização</a>
+    </div>
+  </header>
+
+  <!-- ==================== 2. HERO SECTION ==================== -->
+  <section id="inicio" class="hero-bistro-bg pt-32 pb-20 lg:pt-40 lg:pb-28 border-b border-borderwarm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+
+        <!-- Conteúdo Editorial -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-brass-soft border border-brass/40 text-forest text-xs font-bold tracking-wider uppercase">
+            <span class="w-2 h-2 rounded-full bg-terracotta animate-pulse"></span>
+            Vieiralves • Manaus - AM • Desde 2023
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.6rem] font-bold leading-[1.1] text-forest">
+            A arte da panificação e do <span class="text-terracotta italic">bom café</span> no coração do Vieiralves.
+          </h1>
+
+          <p class="text-ink-soft text-base sm:text-lg max-w-2xl leading-relaxed">
+            Na <strong class="text-forest font-semibold">Pão &amp; Companhia — Filial Vieiralves</strong>, reunimos pães frescos, confeitaria fina, lanches rápidos e uma curadoria prática de empório em um ambiente acolhedor para o seu dia a dia em Manaus.
+          </p>
+
+          <div class="pt-2 flex flex-wrap items-center gap-4">
+            <a href="#cardapio" class="bg-forest hover:bg-forest-mid text-white font-bold px-7 py-4 rounded-xl transition shadow-bistro flex items-center gap-2.5">
+              <span>Ver Cardápio</span>
+              <svg class="w-4 h-4 text-brass" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </a>
+            <a href="https://wa.me/559282274755?text=Ol%C3%A1%2C%20P%C3%A3o%20%26%20Companhia%20Vieiralves!%20Gostaria%20de%20fazer%20uma%20encomenda." target="_blank" rel="noopener noreferrer" class="px-7 py-4 rounded-xl border border-borderwarm bg-white hover:border-terracotta text-forest font-semibold transition flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              Encomendar pelo WhatsApp
+            </a>
+          </div>
+
+          <!-- Indicadores Rápidos -->
+          <div class="pt-6 grid grid-cols-3 gap-4 border-t border-borderwarm max-w-xl">
+            <div>
+              <p class="font-display text-lg sm:text-xl font-bold text-forest">Filial Vieiralves</p>
+              <p class="text-xs text-ink-muted mt-0.5">N. Sra. das Graças</p>
+            </div>
+            <div>
+              <p class="font-display text-lg sm:text-xl font-bold text-terracotta">Padaria &amp; Empório</p>
+              <p class="text-xs text-ink-muted mt-0.5">Confeitaria e café</p>
+            </div>
+            <div>
+              <p class="font-display text-lg sm:text-xl font-bold text-forest">06:00 às 21:00</p>
+              <p class="text-xs text-ink-muted mt-0.5">Aberto diariamente</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cartão Institucional Lateral em Verde-Floresta Profundo -->
+        <div class="lg:col-span-5">
+          <div class="bg-forest text-linen border border-brass/30 rounded-3xl p-7 sm:p-9 shadow-bistro relative overflow-hidden">
+            <div class="absolute -top-10 -right-10 w-36 h-36 bg-brass/15 rounded-full blur-2xl pointer-events-none"></div>
+
+            <div class="flex flex-col items-center text-center border border-white/10 rounded-2xl p-6 sm:p-7 bg-forest-mid/70 relative z-10">
+              <div class="w-20 h-20 rounded-2xl bg-forest border border-brass/40 flex items-center justify-center mb-4 shadow-sm">
+                <svg class="w-14 h-14" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                  <circle cx="24" cy="24" r="19" stroke="#D4A359" stroke-width="1.5" stroke-opacity="0.75" />
+                  <path d="M17.5 12.5C20.5 10.6 27.5 10.6 30.5 12.5" stroke="#D4A359" stroke-width="1.4" stroke-linecap="round" />
+                  <path d="M24 8.2V13M21 10L24 12.2L27 10" stroke="#E3BC7E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+                  <text x="24" y="29" text-anchor="middle" fill="#FAF7F2" font-family="Playfair Display, Georgia, serif" font-weight="700" font-size="13" letter-spacing="0.5">P&amp;C</text>
+                  <path d="M19 34.5H29" stroke="#C86D3B" stroke-width="1.8" stroke-linecap="round" />
+                </svg>
+              </div>
+
+              <span class="text-[11px] uppercase tracking-[0.26em] text-brass font-bold">CD Vieiralves • Manaus - AM</span>
+              <h2 class="font-display text-2xl font-bold text-white mt-1">
+                Pão &amp; Companhia
+              </h2>
+              <p class="text-xs text-linen/70 mt-1">
+                Rua Pará, 136 - QD 64 • Nossa Senhora das Graças
+              </p>
+
+              <div class="w-full h-px bg-white/10 my-5"></div>
+
+              <div class="w-full space-y-2.5 text-left text-xs sm:text-sm">
+                <div class="flex justify-between gap-2">
+                  <span class="text-linen/65">Horário</span>
+                  <span class="text-white font-semibold">Diariamente, 06:00 às 21:00</span>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <span class="text-linen/65">WhatsApp Único</span>
+                  <a href="https://wa.me/559282274755" target="_blank" rel="noopener noreferrer" class="text-brass-light hover:underline font-bold">(92) 8227-4755</a>
+                </div>
+                <div class="flex justify-between gap-2 pt-1">
+                  <span class="text-linen/65">E-mail</span>
+                  <a href="mailto:fiscal013@pecmanaus.com" class="text-linen/90 hover:text-brass-light font-medium truncate max-w-[195px]">fiscal013@pecmanaus.com</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 flex items-center justify-between text-xs text-linen/65 px-1 relative z-10">
+              <span class="font-mono">CNPJ: 09.488.986/0004-08</span>
+              <button onclick="openOrderModal('Pães Artesanais & Tradicionais')" class="text-brass-light hover:text-white font-bold transition cursor-pointer">
+                Encomendar &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. SOBRE A FILIAL VIEIRALVES ==================== -->
+  <section id="sobre" class="py-20 lg:py-24 border-b border-borderwarm bg-parchment/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+
+        <div class="lg:col-span-5 space-y-5 reveal">
+          <span class="text-xs font-bold uppercase tracking-[0.24em] text-terracotta">Sobre a Filial Vieiralves</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-forest leading-tight">
+            Qualidade em panificação e praticidade em um dos melhores endereços de Manaus.
+          </h2>
+          <p class="text-ink-soft leading-relaxed">
+            Inaugurada em <strong class="text-forest font-semibold">21 de agosto de 2023</strong> no <strong class="text-forest font-semibold">CD Vieiralves (Rua Pará, 136 - QD 64, Bairro Nossa Senhora das Graças)</strong>, a filial <strong class="text-forest font-semibold">Pão &amp; Companhia — Padaria Recife LTDA</strong> atua com padaria e confeitaria com predominância de revenda, unindo curadoria exigente, frescor e atendimento ágil.
+          </p>
+          <p class="text-ink-soft leading-relaxed">
+            Seja para o café da manhã antes do trabalho, uma pausa especial à tarde ou encomendas sob medida para sua reunião, nosso bistrô e empório entregam sabor e conveniência todos os dias.
+          </p>
+        </div>
+
+        <!-- 4 Pilares em Cards -->
+        <div class="lg:col-span-7 grid sm:grid-cols-2 gap-5 reveal">
+          <div class="bg-white border border-borderwarm rounded-2xl p-6 card-bistro">
+            <div class="w-11 h-11 rounded-xl bg-forest text-brass flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 15c0-4.418 3.582-8 8-8s8 3.582 8 8a2 2 0 01-2 2H6a2 2 0 01-2-2z" />
+                <path stroke-linecap="round" d="M9 9.5l1.5 2M15 9.5l-1.5 2" />
+              </svg>
+            </div>
+            <h3 class="font-display text-xl font-bold text-forest mb-2">Pães &amp; Panificação</h3>
+            <p class="text-sm text-ink-soft leading-relaxed">
+              Pão francês, pães especiais, brioches, ciabattas e massas selecionadas sempre frescas na vitrine.
+            </p>
+          </div>
+
+          <div class="bg-white border border-borderwarm rounded-2xl p-6 card-bistro">
+            <div class="w-11 h-11 rounded-xl bg-terracotta-soft text-terracotta flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v3m0 0a3 3 0 00-3 3h6a3 3 0 00-3-3zM5 13h14a2 2 0 012 2v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4a2 2 0 012-2z" />
+              </svg>
+            </div>
+            <h3 class="font-display text-xl font-bold text-forest mb-2">Confeitaria Fina</h3>
+            <p class="text-sm text-ink-soft leading-relaxed">
+              Tortas sofisticadas, bolos caseiros, doces artesanais e sobremesas prontas para celebrar ou presentear.
+            </p>
+          </div>
+
+          <div class="bg-white border border-borderwarm rounded-2xl p-6 card-bistro">
+            <div class="w-11 h-11 rounded-xl bg-brass-soft text-forest flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 8h12v7a5 5 0 01-5 5H9a5 5 0 01-5-5V8zm12 1h2a2 2 0 010 4h-2" />
+                <path stroke-linecap="round" d="M8 3v2M12 3v2" />
+              </svg>
+            </div>
+            <h3 class="font-display text-xl font-bold text-forest mb-2">Café &amp; Lanches Rápidos</h3>
+            <p class="text-sm text-ink-soft leading-relaxed">
+              Cafés especiais, salgados assados, sanduíches, mistos e bebidas geladas para sua pausa no dia.
+            </p>
+          </div>
+
+          <div class="bg-white border border-borderwarm rounded-2xl p-6 card-bistro">
+            <div class="w-11 h-11 rounded-xl bg-forest text-brass flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
+                <circle cx="12" cy="9" r="2.5" />
+              </svg>
+            </div>
+            <h3 class="font-display text-xl font-bold text-forest mb-2">Praticidade no Vieiralves</h3>
+            <p class="text-sm text-ink-soft leading-relaxed">
+              Localização estratégica na Rua Pará, com itens de empório e conveniência para facilitar sua rotina.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. CARDÁPIO / VITRINE INTERATIVA ==================== -->
+  <section id="cardapio" class="py-20 lg:py-24 border-b border-borderwarm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <span class="text-xs font-bold uppercase tracking-[0.24em] text-terracotta">Vitrine &amp; Cardápio</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-forest mt-2">
+          Seleção Pão &amp; Companhia
+        </h2>
+        <p class="text-ink-soft text-sm sm:text-base mt-3">
+          Explore nossas categorias em tempo real e clique em <strong class="text-forest">Solicitar / Encomendar</strong> para abrir o modal com o item já pré-selecionado.
+        </p>
+
+        <!-- Filtros em Tempo Real -->
+        <div class="mt-7 inline-flex flex-wrap justify-center gap-2 p-1.5 rounded-2xl bg-parchment border border-borderwarm">
+          <button data-filter="all" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-forest text-white transition cursor-pointer">
+            Todos
+          </button>
+          <button data-filter="paes" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-ink-soft hover:text-forest transition cursor-pointer">
+            Pães &amp; Massas
+          </button>
+          <button data-filter="confeitaria" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-ink-soft hover:text-forest transition cursor-pointer">
+            Confeitaria &amp; Tortas
+          </button>
+          <button data-filter="salgados" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-ink-soft hover:text-forest transition cursor-pointer">
+            Salgados &amp; Café
+          </button>
+          <button data-filter="emporio" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-ink-soft hover:text-forest transition cursor-pointer">
+            Empório &amp; Conveniência
+          </button>
+        </div>
+      </div>
+
+      <!-- Grid com 6 Cards Detalhados -->
+      <div id="menuGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Card 1 -->
+        <article data-category="paes" class="menu-card reveal bg-white border border-borderwarm rounded-2xl p-6 flex flex-col justify-between card-bistro">
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <span class="text-[11px] uppercase tracking-wider text-terracotta font-bold">Pães &amp; Massas</span>
+              <span class="text-[11px] font-semibold text-forest bg-brass-soft px-2.5 py-1 rounded-full">Vitrine Diária</span>
+            </div>
+            <h3 class="font-display text-2xl font-bold text-forest mt-3">Pães Artesanais &amp; Tradicionais</h3>
+            <p class="text-sm text-ink-soft mt-2 leading-relaxed">
+              Pão francês crocante, baguetes, pães de fermentação leve, pão de leite, australiano e opções integrais selecionadas.
+            </p>
+          </div>
+          <div class="pt-5 mt-5 border-t border-borderwarm flex items-center justify-between">
+            <span class="text-xs text-ink-muted">Pronta entrega ou reserva</span>
+            <button onclick="openOrderModal('Pães Artesanais & Tradicionais')" class="text-xs font-bold text-terracotta hover:text-forest flex items-center gap-1 cursor-pointer">
+              Solicitar / Encomendar <span>&rarr;</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article data-category="paes" class="menu-card reveal bg-white border border-terracotta/45 rounded-2xl p-6 flex flex-col justify-between card-bistro relative">
+          <span class="absolute -top-3 right-5 bg-forest text-brass-light text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full border border-brass/30">
+            Destaque
+          </span>
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <span class="text-[11px] uppercase tracking-wider text-terracotta font-bold">Pães &amp; Massas</span>
+              <span class="text-[11px] font-semibold text-forest bg-parchment px-2.5 py-1 rounded-full">Café da Tarde</span>
+            </div>
+            <h3 class="font-display text-2xl font-bold text-forest mt-3">Brioches, Croissants &amp; Pães Doces</h3>
+            <p class="text-sm text-ink-soft mt-2 leading-relaxed">
+              Croissants amanteigados, brioches macios, rosquinhas açucaradas, pão doce de creme e massas folhadas para harmonizar com café.
+            </p>
+          </div>
+          <div class="pt-5 mt-5 border-t border-borderwarm flex items-center justify-between">
+            <span class="text-xs text-ink-muted">Fresco todo dia</span>
+            <button onclick="openOrderModal('Brioches, Croissants & Pães Doces')" class="text-xs font-bold text-terracotta hover:text-forest flex items-center gap-1 cursor-pointer">
+              Solicitar / Encomendar <span>&rarr;</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article data-category="confeitaria" class="menu-card reveal bg-white border border-borderwarm rounded-2xl p-6 flex flex-col justify-between card-bistro">
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <span class="text-[11px] uppercase tracking-wider text-forest font-bold">Confeitaria &amp; Tortas</span>
+              <span class="text-[11px] font-semibold text-terracotta bg-terracotta-soft px-2.5 py-1 rounded-full">Sob Encomenda</span>
+            </div>
+            <h3 class="font-display text-2xl font-bold text-forest mt-3">Tortas Confeitadas &amp; Bolos Finos</h3>
+            <p class="text-sm text-ink-soft mt-2 leading-relaxed">
+              Tortas recheadas, cheesecakes, bolos caseiros e versões comemorativas com acabamento elegante para aniversários e eventos.
+            </p>
+          </div>
+          <div class="pt-5 mt-5 border-t border-borderwarm flex items-center justify-between">
+            <span class="text-xs text-ink-muted">Fatias ou inteiras</span>
+            <button onclick="openOrderModal('Tortas Confeitadas & Bolos Finos')" class="text-xs font-bold text-terracotta hover:text-forest flex items-center gap-1 cursor-pointer">
+              Solicitar / Encomendar <span>&rarr;</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article data-category="confeitaria" class="menu-card reveal bg-white border border-borderwarm rounded-2xl p-6 flex flex-col justify-between card-bistro">
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <span class="text-[11px] uppercase tracking-wider text-forest font-bold">Confeitaria &amp; Tortas</span>
+              <span class="text-[11px] font-semibold text-forest bg-brass-soft px-2.5 py-1 rounded-full">Eventos</span>
+            </div>
+            <h3 class="font-display text-2xl font-bold text-forest mt-3">Doces, Sobremesas &amp; Kits Festa</h3>
+            <p class="text-sm text-ink-soft mt-2 leading-relaxed">
+              Docinhos em bandeja, brownies, sonhos, pavês e caixas selecionadas para presentear ou compor sua mesa de doces.
+            </p>
+          </div>
+          <div class="pt-5 mt-5 border-t border-borderwarm flex items-center justify-between">
+            <span class="text-xs text-ink-muted">Varejo ou encomenda</span>
+            <button onclick="openOrderModal('Doces, Sobremesas & Kits Festa')" class="text-xs font-bold text-terracotta hover:text-forest flex items-center gap-1 cursor-pointer">
+              Solicitar / Encomendar <span>&rarr;</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Card 5 -->
+        <article data-category="salgados" class="menu-card reveal bg-white border border-borderwarm rounded-2xl p-6 flex flex-col justify-between card-bistro">
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <span class="text-[11px] uppercase tracking-wider text-terracotta font-bold">Salgados &amp; Café</span>
+              <span class="text-[11px] font-semibold text-forest bg-parchment px-2.5 py-1 rounded-full">Bistrô</span>
+            </div>
+            <h3 class="font-display text-2xl font-bold text-forest mt-3">Salgados, Sanduíches &amp; Cafeteria</h3>
+            <p class="text-sm text-ink-soft mt-2 leading-relaxed">
+              Salgados assados e fritos, quiches, sanduíches especiais, café espresso, cappuccinos e bebidas geladas para consumo ou viagem.
+            </p>
+          </div>
+          <div class="pt-5 mt-5 border-t border-borderwarm flex items-center justify-between">
+            <span class="text-xs text-ink-muted">Individual ou coffee break</span>
+            <button onclick="openOrderModal('Salgados, Sanduíches & Cafeteria')" class="text-xs font-bold text-terracotta hover:text-forest flex items-center gap-1 cursor-pointer">
+              Solicitar / Encomendar <span>&rarr;</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Card 6 -->
+        <article data-category="emporio" class="menu-card reveal bg-white border border-borderwarm rounded-2xl p-6 flex flex-col justify-between card-bistro">
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <span class="text-[11px] uppercase tracking-wider text-forest font-bold">Empório &amp; Conveniência</span>
+              <span class="text-[11px] font-semibold text-terracotta bg-terracotta-soft px-2.5 py-1 rounded-full">Curadoria</span>
+            </div>
+            <h3 class="font-display text-2xl font-bold text-forest mt-3">Frios, Laticínios &amp; Cestas Especiais</h3>
+            <p class="text-sm text-ink-soft mt-2 leading-relaxed">
+              Queijos, manteigas, geleias, iogurtes, bebidas selecionadas e itens de conveniência, além de cestas de café da manhã sob medida.
+            </p>
+          </div>
+          <div class="pt-5 mt-5 border-t border-borderwarm flex items-center justify-between">
+            <span class="text-xs text-ink-muted">Praticidade no Vieiralves</span>
+            <button onclick="openOrderModal('Frios, Laticínios & Cestas Especiais')" class="text-xs font-bold text-terracotta hover:text-forest flex items-center gap-1 cursor-pointer">
+              Solicitar / Encomendar <span>&rarr;</span>
+            </button>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. ENCOMENDAS (FORMULÁRIO RÁPIDO) ==================== -->
+  <section id="encomendas" class="py-20 lg:py-24 border-b border-borderwarm bg-parchment/60">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs font-bold uppercase tracking-[0.24em] text-terracotta">Encomendas &amp; Reservas</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-forest mt-2">
+          Faça seu pedido com agilidade
+        </h2>
+        <p class="text-ink-soft text-sm sm:text-base mt-2">
+          Preencha os campos abaixo para gerar um protocolo exclusivo (<span class="font-mono font-bold text-forest">PC-XXXX</span>), copiar o pedido em 1 clique ou enviar direto pelo nosso WhatsApp.
+        </p>
+      </div>
+
+      <div class="bg-white border border-borderwarm rounded-3xl p-6 sm:p-9 shadow-bistro">
+        <form id="quickOrderForm" class="space-y-4" novalidate>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="quickName" class="block text-xs uppercase tracking-wider text-ink-muted font-bold mb-1.5">Seu Nome *</label>
+              <input type="text" id="quickName" required placeholder="Ex: Rafael Mendes" class="w-full px-4 py-3 rounded-xl bg-linen border border-borderwarm text-forest text-sm focus:outline-none focus:border-terracotta" />
+            </div>
+            <div>
+              <label for="quickPhone" class="block text-xs uppercase tracking-wider text-ink-muted font-bold mb-1.5">Telefone / WhatsApp *</label>
+              <input type="tel" id="quickPhone" required placeholder="(92) 99999-9999" class="w-full px-4 py-3 rounded-xl bg-linen border border-borderwarm text-forest text-sm focus:outline-none focus:border-terracotta" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="quickItem" class="block text-xs uppercase tracking-wider text-ink-muted font-bold mb-1.5">Categoria / Item *</label>
+              <select id="quickItem" class="w-full px-4 py-3 rounded-xl bg-linen border border-borderwarm text-forest text-sm focus:outline-none focus:border-terracotta">
+                <option value="Pães Artesanais & Tradicionais">Pães Artesanais &amp; Tradicionais</option>
+                <option value="Brioches, Croissants & Pães Doces">Brioches, Croissants &amp; Pães Doces</option>
+                <option value="Tortas Confeitadas & Bolos Finos">Tortas Confeitadas &amp; Bolos Finos</option>
+                <option value="Doces, Sobremesas & Kits Festa">Doces, Sobremesas &amp; Kits Festa</option>
+                <option value="Salgados, Sanduíches & Cafeteria">Salgados, Sanduíches &amp; Cafeteria</option>
+                <option value="Frios, Laticínios & Cestas Especiais">Frios, Laticínios &amp; Cestas Especiais</option>
+              </select>
+            </div>
+            <div>
+              <label for="quickDate" class="block text-xs uppercase tracking-wider text-ink-muted font-bold mb-1.5">Data Desejada *</label>
+              <input type="date" id="quickDate" required class="w-full px-4 py-3 rounded-xl bg-linen border border-borderwarm text-forest text-sm focus:outline-none focus:border-terracotta" />
+            </div>
+          </div>
+
+          <div>
+            <label for="quickDetails" class="block text-xs uppercase tracking-wider text-ink-muted font-bold mb-1.5">Quantidade / Detalhes do Pedido *</label>
+            <textarea id="quickDetails" rows="3" required placeholder="Ex: 1 torta confeitada para 12 pessoas e 20 croissants variados" class="w-full px-4 py-3 rounded-xl bg-linen border border-borderwarm text-forest text-sm focus:outline-none focus:border-terracotta resize-none"></textarea>
+          </div>
+
+          <div id="quickError" class="hidden p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold"></div>
+
+          <button type="submit" class="w-full bg-terracotta hover:bg-terracotta-hover text-white font-bold py-3.5 rounded-xl transition shadow-terracottaglow cursor-pointer">
+            Gerar Protocolo PC-XXXX
+          </button>
+        </form>
+
+        <!-- Resultado do Protocolo -->
+        <div id="quickResultBox" class="hidden mt-6 p-5 rounded-2xl bg-parchment border border-brass/50 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-display text-lg font-bold text-forest">Encomenda Registrada</span>
+            <span id="quickProtocolBadge" class="px-3 py-1 rounded-full bg-forest text-brass-light font-mono text-xs font-bold"></span>
+          </div>
+
+          <pre id="quickFormattedSummary" class="whitespace-pre-wrap font-sans text-xs sm:text-sm text-forest bg-white p-4 rounded-xl border border-borderwarm leading-relaxed"></pre>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="copySummary('quickFormattedSummary', 'quickCopyFeedback')" class="px-4 py-2.5 rounded-xl border border-borderwarm bg-white hover:border-terracotta text-forest text-xs font-bold transition cursor-pointer">
+                Copiar Pedido
+              </button>
+              <button type="button" onclick="sendSummaryToWhatsApp('quickFormattedSummary')" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition cursor-pointer">
+                Enviar no WhatsApp
+              </button>
+            </div>
+            <span id="quickCopyFeedback" class="text-xs text-emerald-700 font-bold hidden">Pedido copiado!</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. LOCALIZAÇÃO & CONTATO ==================== -->
+  <section id="localizacao" class="py-20 lg:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <span class="text-xs font-bold uppercase tracking-[0.24em] text-terracotta">Localização &amp; Contato</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-forest mt-2">
+          Visite nossa Filial Vieiralves
+        </h2>
+        <p class="text-ink-soft text-sm sm:text-base mt-2">
+          Esperamos você diariamente com panificação, confeitaria, café e empório em Nossa Senhora das Graças.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 reveal">
+        <!-- Endereço -->
+        <div class="p-6 rounded-2xl bg-white border border-borderwarm card-bistro flex flex-col justify-between">
+          <div>
+            <p class="text-xs uppercase tracking-wider text-terracotta font-bold">Endereço Oficial</p>
+            <p class="font-display text-xl font-bold text-forest mt-2">Rua Pará, 136 - QD 64</p>
+            <p class="text-sm text-ink-soft mt-1">CD Vieiralves — Nossa Senhora das Graças</p>
+            <p class="text-xs text-ink-muted mt-0.5">Manaus - AM • CEP 69053-575</p>
+          </div>
+          <a href="https://www.google.com/maps/search/?api=1&query=Rua+Par%C3%A1,+136,+Vieiralves,+Nossa+Senhora+das+Gra%C3%A7as,+Manaus+-+AM,+69053-575" target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex items-center gap-2 text-xs font-bold text-terracotta hover:text-forest transition">
+            <span>Abrir Rota no Google Maps</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7v7m0-7L10 14M5 5v14h14v-7" />
+            </svg>
+          </a>
+        </div>
+
+        <!-- WhatsApp Único -->
+        <div class="p-6 rounded-2xl bg-white border border-borderwarm card-bistro flex flex-col justify-between">
+          <div>
+            <p class="text-xs uppercase tracking-wider text-terracotta font-bold">Telefone / WhatsApp Único</p>
+            <p class="font-display text-2xl font-bold text-forest mt-2">(92) 8227-4755</p>
+            <p class="text-sm text-ink-soft mt-1">Canal oficial para reservas, dúvidas e encomendas.</p>
+          </div>
+          <a href="https://wa.me/559282274755" target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex items-center gap-2 text-xs font-bold text-emerald-700 hover:underline">
+            <span>Conversar no WhatsApp &rarr;</span>
+          </a>
+        </div>
+
+        <!-- E-mail & Horário -->
+        <div class="p-6 rounded-2xl bg-white border border-borderwarm card-bistro flex flex-col justify-between">
+          <div>
+            <p class="text-xs uppercase tracking-wider text-terracotta font-bold">E-mail &amp; Funcionamento</p>
+            <a href="mailto:fiscal013@pecmanaus.com" class="font-semibold text-forest mt-2 block hover:text-terracotta transition break-all text-sm">
+              fiscal013@pecmanaus.com
+            </a>
+            <p class="text-sm text-ink-soft mt-3">
+              <strong class="text-forest">Horário:</strong> Diariamente, das 06:00 às 21:00
+            </p>
+          </div>
+          <span class="mt-4 text-xs text-ink-muted">Filial aberta em 21/08/2023</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. RODAPÉ CORPORATIVO ==================== -->
+  <footer class="bg-forest text-linen/80 py-12 text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 pb-8 border-b border-white/10">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-forest-mid border border-brass/40 flex items-center justify-center">
+            <svg class="w-7 h-7" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+              <circle cx="22" cy="22" r="17.5" stroke="#D4A359" stroke-width="1.3" stroke-opacity="0.7" />
+              <text x="22" y="26.5" text-anchor="middle" fill="#FAF7F2" font-family="Playfair Display, Georgia, serif" font-weight="700" font-size="11.5">P&amp;C</text>
+            </svg>
+          </div>
+          <div>
+            <span class="font-display text-lg font-bold text-white tracking-wide">Pão &amp; Companhia</span>
+            <p class="text-linen/60 mt-0.5">Panificação, confeitaria e empório na Filial Vieiralves, Manaus - AM.</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-6 font-medium text-linen/80">
+          <a href="#inicio" class="hover:text-brass-light transition">Início</a>
+          <a href="#sobre" class="hover:text-brass-light transition">Sobre</a>
+          <a href="#cardapio" class="hover:text-brass-light transition">Cardápio</a>
+          <a href="#encomendas" class="hover:text-brass-light transition">Encomendas</a>
+          <a href="#localizacao" class="hover:text-brass-light transition">Localização</a>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row justify-between gap-4 leading-relaxed">
+        <div>
+          <p class="text-white font-semibold">
+            PADARIA RECIFE LTDA (Filial Vieiralves) — CNPJ: 09.488.986/0004-08
+          </p>
+          <p class="text-linen/65 mt-0.5">
+            Rua Pará, 136 - QD 64, CD Vieiralves — Nossa Senhora das Graças, Manaus - AM, CEP 69053-575 • WhatsApp: (92) 8227-4755 • E-mail: fiscal013@pecmanaus.com
+          </p>
+        </div>
+        <p class="sm:text-right text-linen/60">
+          &copy; <span id="currentYear"></span> Pão &amp; Companhia — Padaria Recife LTDA. Todos os direitos reservados.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== 8. MODAL INTERATIVO DE ENCOMENDA ==================== -->
+  <div id="orderModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-forest/80 backdrop-blur-sm p-4">
+    <div class="bg-white border border-borderwarm rounded-3xl max-w-md w-full p-6 sm:p-7 relative shadow-2xl max-h-[92vh] overflow-y-auto">
+      <button onclick="closeOrderModal()" aria-label="Fechar modal" class="absolute top-4 right-4 text-ink-muted hover:text-forest p-1.5 rounded-xl hover:bg-parchment transition cursor-pointer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <span class="text-[11px] uppercase tracking-[0.24em] text-terracotta font-bold">Encomenda Rápida</span>
+      <h3 class="font-display text-2xl font-bold text-forest mt-1">Pão &amp; Companhia</h3>
+      <p class="text-xs text-ink-muted mt-1 mb-5">Filial Vieiralves • Gere seu protocolo exclusivo e envie no WhatsApp.</p>
+
+      <form id="modalOrderForm" class="space-y-3.5" novalidate>
+        <div>
+          <label for="modalName" class="block text-xs uppercase tracking-wider text-ink-muted font-bold mb-1">Seu Nome *</label>
+          <input type="text" id="modalName" required placeholder="Digite seu nome" class="w-full px-3.5 py-2.5 rounded-xl bg-linen border border-borderwarm text-forest text-sm focus:outline-none focus:border-terracotta" />
+        </div>
+
+        <div>
+          <label for="modalPhone" class="block text-xs uppercase tracking-wider text-ink-muted font-bold mb-1">Telefone / WhatsApp *</label>
+          <input type="tel" id="modalPhone" required placeholder="(92) 99999-9999" class="w-full px-3.5 py-2.5 rounded-xl bg-linen border border-borderwarm text-forest text-sm focus:outline-none focus:border-terracotta" />
+        </div>
+
+        <div>
+          <label for="modalItem" class="block text-xs uppercase tracking-wider text-ink-muted font-bold mb-1">Categoria / Item *</label>
+          <select id="modalItem" class="w-full px-3.5 py-2.5 rounded-xl bg-linen border border-borderwarm text-forest text-sm focus:outline-none focus:border-terracotta">
+            <option value="Pães Artesanais & Tradicionais">Pães Artesanais &amp; Tradicionais</option>
+            <option value="Brioches, Croissants & Pães Doces">Brioches, Croissants &amp; Pães Doces</option>
+            <option value="Tortas Confeitadas & Bolos Finos">Tortas Confeitadas &amp; Bolos Finos</option>
+            <option value="Doces, Sobremesas & Kits Festa">Doces, Sobremesas &amp; Kits Festa</option>
+            <option value="Salgados, Sanduíches & Cafeteria">Salgados, Sanduíches &amp; Cafeteria</option>
+            <option value="Frios, Laticínios & Cestas Especiais">Frios, Laticínios &amp; Cestas Especiais</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="modalDate" class="block text-xs uppercase tracking-wider text-ink-muted font-bold mb-1">Data Desejada *</label>
+          <input type="date" id="modalDate" required class="w-full px-3.5 py-2.5 rounded-xl bg-linen border border-borderwarm text-forest text-sm focus:outline-none focus:border-terracotta" />
+        </div>
+
+        <div>
+          <label for="modalDetails" class="block text-xs uppercase tracking-wider text-ink-muted font-bold mb-1">Quantidade / Detalhes *</label>
+          <input type="text" id="modalDetails" required placeholder="Ex: 1 torta e 15 croissants" class="w-full px-3.5 py-2.5 rounded-xl bg-linen border border-borderwarm text-forest text-sm focus:outline-none focus:border-terracotta" />
+        </div>
+
+        <div id="modalError" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold"></div>
+
+        <button type="submit" class="w-full bg-terracotta hover:bg-terracotta-hover text-white font-bold py-3 rounded-xl transition shadow-terracottaglow cursor-pointer">
+          Gerar Protocolo PC-XXXX
+        </button>
+      </form>
+
+      <!-- Resultado no Modal -->
+      <div id="modalResultBox" class="hidden mt-5 p-4 rounded-2xl bg-parchment border border-brass/50 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-display text-base font-bold text-forest">Protocolo Confirmado</span>
+          <span id="modalProtocolBadge" class="px-2.5 py-0.5 rounded-full bg-forest text-brass-light font-mono text-xs font-bold"></span>
+        </div>
+        <pre id="modalFormattedSummary" class="whitespace-pre-wrap font-sans text-xs text-forest bg-white p-3 rounded-xl border border-borderwarm leading-relaxed"></pre>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="copySummary('modalFormattedSummary', 'modalCopyFeedback')" class="px-3.5 py-2 rounded-xl border border-borderwarm bg-white hover:border-terracotta text-forest text-xs font-bold transition cursor-pointer">
+              Copiar Pedido
+            </button>
+            <button type="button" onclick="sendSummaryToWhatsApp('modalFormattedSummary')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition cursor-pointer">
+              Enviar no WhatsApp
+            </button>
+          </div>
+          <span id="modalCopyFeedback" class="text-[11px] text-emerald-700 font-bold hidden">Copiado!</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SCRIPTS INTERATIVOS ==================== -->
+  <script>
+    // Número oficial único de WhatsApp da Pão & Companhia (Filial Vieiralves)
+    const WHATSAPP_NUMBER = '559282274755';
+
+    // Ano dinâmico no rodapé
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    // Definir data mínima como hoje nos campos de data
+    const todayStr = new Date().toISOString().split('T')[0];
+    const quickDateInput = document.getElementById('quickDate');
+    const modalDateInput = document.getElementById('modalDate');
+    if (quickDateInput) {
+      quickDateInput.min = todayStr;
+      quickDateInput.value = todayStr;
+    }
+    if (modalDateInput) {
+      modalDateInput.min = todayStr;
+      modalDateInput.value = todayStr;
+    }
+
+    // Controle do menu mobile
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+
+    function closeMobileMenu() {
+      mobileMenu.classList.add('hidden');
+      menuIconOpen.classList.remove('hidden');
+      menuIconClose.classList.add('hidden');
+    }
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      if (isHidden) {
+        mobileMenu.classList.remove('hidden');
+        menuIconOpen.classList.add('hidden');
+        menuIconClose.classList.remove('hidden');
+      } else {
+        closeMobileMenu();
+      }
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', closeMobileMenu);
+    });
+
+    // Filtro em tempo real do cardápio
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const menuCards = document.querySelectorAll('.menu-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => {
+          b.classList.remove('bg-forest', 'text-white', 'font-bold');
+          b.classList.add('text-ink-soft', 'font-medium');
+        });
+        btn.classList.add('bg-forest', 'text-white', 'font-bold');
+        btn.classList.remove('text-ink-soft', 'font-medium');
+
+        const filter = btn.getAttribute('data-filter');
+        menuCards.forEach(card => {
+          if (filter === 'all' || card.getAttribute('data-category') === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Controle do modal de encomenda
+    const orderModal = document.getElementById('orderModal');
+    const modalItemSelect = document.getElementById('modalItem');
+
+    function openOrderModal(itemName) {
+      if (itemName && modalItemSelect) {
+        modalItemSelect.value = itemName;
+      }
+      document.getElementById('modalError').classList.add('hidden');
+      document.getElementById('modalResultBox').classList.add('hidden');
+      document.getElementById('modalCopyFeedback').classList.add('hidden');
+      orderModal.classList.remove('hidden');
+      orderModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeOrderModal() {
+      orderModal.classList.add('hidden');
+      orderModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    orderModal.addEventListener('click', (e) => {
+      if (e.target === orderModal) closeOrderModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !orderModal.classList.contains('hidden')) {
+        closeOrderModal();
+      }
+    });
+
+    // Formata data YYYY-MM-DD para DD/MM/YYYY
+    function formatDateBR(isoDate) {
+      if (!isoDate || !isoDate.includes('-')) return isoDate;
+      const [y, m, d] = isoDate.split('-');
+      return `${d}/${m}/${y}`;
+    }
+
+    // Gera protocolo exclusivo PC-XXXX
+    function buildOrderProtocol(name, phone, item, dateStr, details) {
+      const protocol = 'PC-' + Math.floor(1000 + Math.random() * 9000);
+      const summary =
+        `PÃO & COMPANHIA — PADARIA RECIFE LTDA (Filial Vieiralves)\n` +
+        `CNPJ: 09.488.986/0004-08\n` +
+        `Protocolo: ${protocol}\n` +
+        `Cliente: ${name}\n` +
+        `WhatsApp: ${phone}\n` +
+        `Categoria/Item: ${item}\n` +
+        `Data Desejada: ${formatDateBR(dateStr)}\n` +
+        `Detalhes: ${details}\n` +
+        `Endereço: Rua Pará, 136 - QD 64, CD Vieiralves, Manaus - AM`;
+      return { protocol, summary };
+    }
+
+    // Submissão do formulário rápido
+    document.getElementById('quickOrderForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('quickName').value.trim();
+      const phone = document.getElementById('quickPhone').value.trim();
+      const item = document.getElementById('quickItem').value;
+      const dateStr = document.getElementById('quickDate').value;
+      const details = document.getElementById('quickDetails').value.trim();
+      const errorBox = document.getElementById('quickError');
+
+      if (name.length < 2 || !phone || !dateStr || !details) {
+        errorBox.textContent = 'Por favor, preencha todos os campos obrigatórios para gerar seu protocolo.';
+        errorBox.classList.remove('hidden');
+        return;
+      }
+
+      errorBox.classList.add('hidden');
+      document.getElementById('quickCopyFeedback').classList.add('hidden');
+      const { protocol, summary } = buildOrderProtocol(name, phone, item, dateStr, details);
+
+      document.getElementById('quickProtocolBadge').textContent = protocol;
+      document.getElementById('quickFormattedSummary').textContent = summary;
+      document.getElementById('quickResultBox').classList.remove('hidden');
+    });
+
+    // Submissão do modal
+    document.getElementById('modalOrderForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('modalName').value.trim();
+      const phone = document.getElementById('modalPhone').value.trim();
+      const item = modalItemSelect.value;
+      const dateStr = document.getElementById('modalDate').value;
+      const details = document.getElementById('modalDetails').value.trim();
+      const errorBox = document.getElementById('modalError');
+
+      if (name.length < 2 || !phone || !dateStr || !details) {
+        errorBox.textContent = 'Por favor, preencha todos os campos obrigatórios para gerar seu protocolo.';
+        errorBox.classList.remove('hidden');
+        return;
+      }
+
+      errorBox.classList.add('hidden');
+      document.getElementById('modalCopyFeedback').classList.add('hidden');
+      const { protocol, summary } = buildOrderProtocol(name, phone, item, dateStr, details);
+
+      document.getElementById('modalProtocolBadge').textContent = protocol;
+      document.getElementById('modalFormattedSummary').textContent = summary;
+      document.getElementById('modalResultBox').classList.remove('hidden');
+    });
+
+    // Copiar resumo com 1 clique
+    function copySummary(preElementId, feedbackElementId) {
+      const text = document.getElementById(preElementId).textContent;
+      const feedback = document.getElementById(feedbackElementId);
+
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        feedback.textContent = 'Pedido copiado!';
+        feedback.classList.remove('hidden');
+      } catch (err) {
+        feedback.textContent = 'Selecione o texto acima para copiar.';
+        feedback.classList.remove('hidden');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // Enviar resumo formatado direto no WhatsApp
+    function sendSummaryToWhatsApp(preElementId) {
+      const text = document.getElementById(preElementId).textContent;
+      const encoded = encodeURIComponent(`Olá, Pão & Companhia (Filial Vieiralves)! Gostaria de confirmar a seguinte encomenda:\n\n${text}`);
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`, '_blank', 'noopener,noreferrer');
+    }
+
+    // Animação suave ao rolar a página
+    document.addEventListener('DOMContentLoaded', () => {
+      const reveals = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        reveals.forEach(el => el.classList.add('active'));
+        return;
+      }
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -25px 0px' });
+
+      reveals.forEach(el => observer.observe(el));
+    });
+  </script>
+</body>
+</html>
